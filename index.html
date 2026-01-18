@@ -1,0 +1,1338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Personal Development Planner — User Guide Manual</title>
+  <style>
+    :root{
+      --bg:#07160f;
+      --panel:#0b2318;
+      --panel2:#0e2b1d;
+      --text:#f5fff9;
+      --muted:#bfe7d2;
+      --line:rgba(255,255,255,.12);
+      --accent:#18a05a; /* dark-green family accent */
+      --accent2:#0f7a41;
+      --danger:#ff5a6a;
+      --shadow: 0 12px 30px rgba(0,0,0,.35);
+      --radius:16px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 800px at 70% -10%, rgba(24,160,90,.22), transparent 60%),
+                  radial-gradient(900px 600px at -10% 30%, rgba(24,160,90,.12), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      font-family:var(--sans);
+      line-height:1.45;
+    }
+    a{color:var(--text); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .app{
+      max-width:1200px;
+      margin:0 auto;
+      padding:18px;
+      min-height:100%;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .topbar{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border-radius: var(--radius);
+      padding:14px 14px;
+      box-shadow: var(--shadow);
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+    }
+    .logo{
+      width:42px; height:42px; border-radius:12px;
+      background: conic-gradient(from 210deg, rgba(24,160,90,.9), rgba(24,160,90,.2), rgba(255,255,255,.08));
+      border:1px solid var(--line);
+      box-shadow: inset 0 0 0 2px rgba(0,0,0,.15);
+    }
+    .brand h1{
+      margin:0;
+      font-size:16px;
+      letter-spacing:.2px;
+    }
+    .brand p{
+      margin:2px 0 0;
+      font-size:12px;
+      color:var(--muted);
+    }
+    .top-actions{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:flex-end;
+    }
+    .pill{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      padding:8px 10px;
+      border-radius:999px;
+      color:var(--muted);
+      font-size:12px;
+      user-select:none;
+    }
+    .btn{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(24,160,90,.18), rgba(24,160,90,.08));
+      color:var(--text);
+      padding:9px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:650;
+      font-size:13px;
+      transition: transform .08s ease, border-color .12s ease, background .12s ease;
+      box-shadow: 0 10px 20px rgba(0,0,0,.22);
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(24,160,90,.6)}
+    .btn:active{transform: translateY(0)}
+    .btn.secondary{
+      background: rgba(255,255,255,.03);
+      box-shadow:none;
+      font-weight:600;
+      color:var(--muted);
+    }
+
+    .layout{
+      display:grid;
+      grid-template-columns: 30% 70%;
+      gap:14px;
+      min-height: 70vh;
+    }
+    .nav{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      min-height: 60vh;
+    }
+    .nav header{
+      padding:12px 12px 10px;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .search{
+      display:flex; gap:8px; align-items:center;
+      border:1px solid var(--line);
+      border-radius: 12px;
+      padding:9px 10px;
+      background: rgba(0,0,0,.18);
+    }
+    .search input{
+      width:100%;
+      border:none;
+      outline:none;
+      background:transparent;
+      color:var(--text);
+      font-size:13px;
+    }
+    .search .k{
+      font-family:var(--mono);
+      font-size:11px;
+      color:var(--muted);
+      padding:3px 6px;
+      border:1px solid var(--line);
+      border-radius:8px;
+      background: rgba(255,255,255,.03);
+      white-space:nowrap;
+    }
+    .navlist{
+      padding:8px;
+      overflow:auto;
+      flex:1;
+    }
+    .navbtn{
+      width:100%;
+      text-align:left;
+      border:1px solid transparent;
+      background: transparent;
+      color:var(--text);
+      padding:10px 10px;
+      border-radius: 12px;
+      cursor:pointer;
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      transition: background .12s ease, border-color .12s ease, transform .08s ease;
+    }
+    .navbtn:hover{
+      background: rgba(255,255,255,.04);
+      border-color: rgba(255,255,255,.10);
+    }
+    .navbtn.active{
+      background: rgba(24,160,90,.12);
+      border-color: rgba(24,160,90,.45);
+    }
+    .navbtn:active{transform: translateY(1px)}
+    .navbtn .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: rgba(255,255,255,.22);
+      margin-top:4px;
+      flex:0 0 auto;
+    }
+    .navbtn.active .dot{background: var(--accent)}
+    .navbtn .t{
+      display:flex; flex-direction:column; gap:2px;
+      min-width:0;
+    }
+    .navbtn .t strong{
+      font-size:13px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      letter-spacing:.15px;
+    }
+    .navbtn .t span{
+      font-size:12px;
+      color:var(--muted);
+      overflow:hidden;
+      text-overflow:ellipsis;
+      display:-webkit-box;
+      -webkit-line-clamp:2;
+      -webkit-box-orient: vertical;
+    }
+
+    .main{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      min-height: 60vh;
+    }
+    .main header{
+      padding:14px 14px 10px;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .main header h2{
+      margin:0;
+      font-size:16px;
+      letter-spacing:.2px;
+    }
+    .subtitle{
+      margin:4px 0 0;
+      color:var(--muted);
+      font-size:12.5px;
+      max-width: 70ch;
+    }
+    .main header .right{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .badge{
+      font-size:12px;
+      color:var(--muted);
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.18);
+      white-space:nowrap;
+    }
+
+    .content{
+      padding:14px;
+      overflow:auto;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .card{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:12px;
+      background: rgba(0,0,0,.18);
+    }
+    .card h3{
+      margin:0 0 8px;
+      font-size:13.5px;
+      letter-spacing:.15px;
+    }
+    .card p{
+      margin:0;
+      color:var(--muted);
+      font-size:12.5px;
+    }
+    .card ul{
+      margin:8px 0 0 18px;
+      color:var(--muted);
+      font-size:12.5px;
+    }
+    .hr{
+      height:1px; background: var(--line);
+      margin:12px 0;
+    }
+    .toc{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .toc a{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:center;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      padding:10px 12px;
+      border-radius:14px;
+      transition: border-color .12s ease, transform .08s ease, background .12s ease;
+    }
+    .toc a:hover{
+      border-color: rgba(24,160,90,.55);
+      background: rgba(24,160,90,.10);
+      transform: translateY(-1px);
+      text-decoration:none;
+    }
+    .toc small{
+      color:var(--muted);
+      font-family:var(--mono);
+      font-size:11px;
+    }
+
+    .step{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding:10px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background: rgba(255,255,255,.02);
+      margin:8px 0;
+    }
+    .step .num{
+      width:26px; height:26px;
+      border-radius:10px;
+      background: rgba(24,160,90,.16);
+      border:1px solid rgba(24,160,90,.35);
+      color:var(--text);
+      display:flex; align-items:center; justify-content:center;
+      font-weight:750;
+      flex:0 0 auto;
+    }
+    .step .body{min-width:0}
+    .step .body strong{
+      display:block;
+      font-size:13px;
+      margin-bottom:3px;
+      letter-spacing:.15px;
+    }
+    .step .body span{
+      display:block;
+      font-size:12.5px;
+      color:var(--muted);
+    }
+
+    .callout{
+      border:1px solid rgba(24,160,90,.45);
+      background: rgba(24,160,90,.10);
+      border-radius: var(--radius);
+      padding:12px;
+    }
+    .callout strong{display:block; margin-bottom:6px}
+    .callout p{margin:0; color:var(--muted); font-size:12.5px}
+
+    .codebox{
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.30);
+      border-radius: var(--radius);
+      padding:10px;
+      overflow:auto;
+      max-height: 260px;
+    }
+    .codebox pre{
+      margin:0;
+      font-family:var(--mono);
+      font-size:11.5px;
+      color:var(--text);
+      white-space:pre;
+    }
+    .copyrow{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      margin-top:10px;
+      flex-wrap:wrap;
+    }
+    .copyrow .hint{
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .faq details{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:10px 12px;
+      background: rgba(255,255,255,.02);
+      margin:8px 0;
+    }
+    details summary{
+      cursor:pointer;
+      font-weight:750;
+      font-size:13px;
+      letter-spacing:.15px;
+    }
+    details p{
+      margin:8px 0 0;
+      color:var(--muted);
+      font-size:12.5px;
+    }
+
+    .table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background: rgba(0,0,0,.18);
+    }
+    .table th,.table td{
+      padding:10px 10px;
+      font-size:12.5px;
+      border-bottom:1px solid var(--line);
+      vertical-align:top;
+    }
+    .table th{
+      text-align:left;
+      color:var(--text);
+      background: rgba(255,255,255,.03);
+      font-size:12px;
+      letter-spacing:.2px;
+    }
+    .table tr:last-child td{border-bottom:none}
+    .kbd{
+      font-family:var(--mono);
+      font-size:11px;
+      padding:2px 6px;
+      border:1px solid var(--line);
+      border-radius:8px;
+      background: rgba(255,255,255,.03);
+      color:var(--muted);
+      white-space:nowrap;
+    }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:18px;
+      transform:translateX(-50%);
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.72);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      box-shadow: var(--shadow);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .18s ease, transform .18s ease;
+      max-width:min(92vw, 720px);
+      font-size:12.5px;
+      z-index:50;
+    }
+    .toast.show{
+      opacity:1;
+      transform:translateX(-50%) translateY(-2px);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .layout{grid-template-columns: 1fr; }
+      .nav{min-height:auto}
+      .main{min-height:auto}
+      .grid{grid-template-columns: 1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app" id="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Personal Development Planner — Companion User Guide</h1>
+          <p>Minimal & modern • dark green + white • website-first monetization • paid ads</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="pill" title="Quick navigation tips">
+          Tips: <span class="kbd">/</span> search • <span class="kbd">Ctrl/⌘</span> + <span class="kbd">F</span> find
+        </div>
+        <button class="btn secondary" id="btnPrint" title="Print or Save as PDF">Print / Save PDF</button>
+        <button class="btn" id="btnCopyAll" title="Copy the entire manual text">Copy Manual</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <!-- LEFT: tabs (30%) -->
+      <aside class="nav" aria-label="Manual navigation">
+        <header>
+          <div class="search" role="search">
+            <input id="search" type="search" placeholder="Search sections… (type a word)" aria-label="Search sections"/>
+            <span class="k">/</span>
+          </div>
+        </header>
+        <div class="navlist" id="navlist">
+          <!-- Filled by JS -->
+        </div>
+      </aside>
+
+      <!-- RIGHT: content (70%) -->
+      <main class="main" aria-label="Manual content">
+        <header>
+          <div>
+            <h2 id="viewTitle">Welcome</h2>
+            <p class="subtitle" id="viewSubtitle">
+              This guide explains how to use your personal development planner dashboard, tabs, revenue calculator, and copy tools.
+            </p>
+          </div>
+          <div class="right">
+            <span class="badge" id="badgeContext">Product: Digital Planner • Niche: Personal Development</span>
+            <span class="badge">Skill: Intermediate</span>
+            <span class="badge">Goal: Income</span>
+          </div>
+        </header>
+
+        <section class="content" id="content">
+          <!-- Default view injected by JS -->
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // -----------------------------
+    // Minimal SPA: Manual sections
+    // -----------------------------
+    const SECTIONS = [
+      {
+        id: "welcome",
+        title: "Welcome & What This Planner Does",
+        desc: "What the planner is for, who it helps, and how the interface is organized.",
+        render: () => `
+          <div class="grid">
+            <div class="card">
+              <h3>What you built</h3>
+              <p>
+                A responsive, modern planner dashboard designed to help you launch a personal development digital product business
+                from your own website, promoted using paid ads. It includes:
+              </p>
+              <ul>
+                <li>A main dashboard summary + revenue estimator</li>
+                <li>Clickable left-side tabs (open/close) for ideas and planning assets</li>
+                <li>Copy-to-clipboard buttons for prompts and templates</li>
+                <li>Mobile-first layout that stacks cleanly on smaller screens</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>How the UI is laid out</h3>
+              <p>
+                The interface uses a two-column split:
+              </p>
+              <ul>
+                <li><strong>Left:</strong> Tabs (30% width) for navigation and content categories</li>
+                <li><strong>Right:</strong> Interactive workspace (70% width) where you read, input values, and copy text</li>
+              </ul>
+              <div class="hr"></div>
+              <p>
+                Tabs are <strong>not</strong> auto-expanded. You click them to open/close content. This keeps the workspace clean.
+              </p>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="callout">
+            <strong>Your business profile (from the quiz)</strong>
+            <p>
+              Product Type: <strong>Digital Planner (Personal Development)</strong> • Skill level: <strong>Intermediate</strong> •
+              Primary goal: <strong>Generate income</strong> • Platform: <strong>Your own website</strong> •
+              Promotion: <strong>Paid ads</strong> • Style: <strong>Minimal & modern</strong>.
+            </p>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="card">
+            <h3>Quick start (2 minutes)</h3>
+            <div class="step"><div class="num">1</div><div class="body"><strong>Open the dashboard</strong><span>Start on the default view to see the business summary and revenue estimator.</span></div></div>
+            <div class="step"><div class="num">2</div><div class="body"><strong>Enter your planned price + daily traffic</strong><span>The monthly revenue estimate updates instantly.</span></div></div>
+            <div class="step"><div class="num">3</div><div class="body"><strong>Open tabs only when needed</strong><span>Use tabs for titles, competitors, domains, blog ideas, checklist, and resources.</span></div></div>
+            <div class="step"><div class="num">4</div><div class="body"><strong>Copy prompts</strong><span>Use the “Copy” button under each prompt box to paste into your builder.</span></div></div>
+          </div>
+        `
+      },
+      {
+        id: "dashboard",
+        title: "Main Dashboard: Revenue Estimator & Inputs",
+        desc: "How to use price + traffic inputs, conversion rate, and what the estimate means.",
+        render: () => `
+          <div class="card">
+            <h3>What the dashboard shows</h3>
+            <p>
+              The dashboard summarizes your intended business (personal development planner on your own website using paid ads)
+              and includes two key inputs:
+            </p>
+            <ul>
+              <li><strong>Planned price</strong> of your first digital product</li>
+              <li><strong>Estimated daily traffic</strong> to your website (from ads + organic)</li>
+            </ul>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="grid">
+            <div class="card">
+              <h3>The revenue formula</h3>
+              <p>
+                Monthly revenue is estimated using an average conversion rate (default <strong>2%</strong>):
+              </p>
+              <div class="codebox" aria-label="Revenue formula">
+                <pre>Monthly Revenue = (Daily Traffic × Conversion Rate × Price × 30)</pre>
+              </div>
+              <div class="copyrow">
+                <span class="hint">Interpretation: an estimate, not a promise.</span>
+                <button class="btn secondary" data-copy="Monthly Revenue = (Daily Traffic × Conversion Rate × Price × 30)">Copy Formula</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>How to use the estimate correctly</h3>
+              <p>Use the estimate as a planning tool:</p>
+              <ul>
+                <li>Compare price scenarios ($19 vs $29 vs $47)</li>
+                <li>Set ad goals (traffic targets) before spending</li>
+                <li>Decide whether to add an order bump or bundle</li>
+              </ul>
+              <div class="hr"></div>
+              <p>
+                If you change the conversion rate in your planner later (advanced setting),
+                track it weekly to keep expectations realistic.
+              </p>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="callout">
+            <strong>Reality check for paid ads</strong>
+            <p>
+              Paid traffic can be “cold.” Early conversion rates may be under 2% until your landing page improves
+              (social proof, clear benefits, strong offer, frictionless checkout).
+            </p>
+          </div>
+        `
+      },
+      {
+        id: "tabs",
+        title: "Tabs: Open/Close Navigation Behavior",
+        desc: "How to click tabs, avoid auto-expansion, and stay organized.",
+        render: () => `
+          <div class="card">
+            <h3>Why tabs open/close (instead of auto-expanding)</h3>
+            <p>
+              This design keeps focus on the right-side workspace. You open only what you need, when you need it.
+            </p>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="grid">
+            <div class="card">
+              <h3>Expected tab behavior</h3>
+              <ul>
+                <li>Click a tab to <strong>open</strong> its content</li>
+                <li>Click the same tab again to <strong>close</strong> it</li>
+                <li>Only one tab should be open at a time (clean workflow)</li>
+                <li>On mobile, tabs stack above content for easy scrolling</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Working style that avoids overwhelm</h3>
+              <ul>
+                <li>Start with <strong>Digital Product Titles</strong> to pick a direction</li>
+                <li>Confirm market with <strong>Competitors</strong></li>
+                <li>Secure a name with <strong>Domains/Brand Names</strong></li>
+                <li>Plan content with <strong>Blog Ideas</strong></li>
+                <li>Execute via <strong>Checklist</strong> + <strong>Resources</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="callout">
+            <strong>Tip</strong>
+            <p>
+              If you ever feel “lost,” close the current tab and return to the dashboard. Keep the dashboard as your home base.
+            </p>
+          </div>
+        `
+      },
+      {
+        id: "titles",
+        title: "Using “10 Digital Product Titles” (Rank + Search Estimates)",
+        desc: "How to click a title to view estimated monthly searches and pick the best offer.",
+        render: () => `
+          <div class="card">
+            <h3>What you see in this tab</h3>
+            <p>
+              Titles are ranked from best → least based on estimated Google search interest.
+              Each title is clickable to reveal an estimated monthly search range.
+            </p>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="grid">
+            <div class="card">
+              <h3>How to choose the best title</h3>
+              <ul>
+                <li>Prefer titles that signal a clear outcome (“30-day,” “confidence,” “discipline,” “habits”).</li>
+                <li>Choose a title that matches a buyer’s urgent goal.</li>
+                <li>Make sure you can deliver the promise in your planner pages and prompts.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>How to use search estimates</h3>
+              <ul>
+                <li>Higher search can mean bigger audience, but also more competition.</li>
+                <li>Mid-level search with sharp specificity often converts better.</li>
+                <li>Use top 3 titles as A/B test angles in your ads.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="callout">
+            <strong>Ad tip</strong>
+            <p>
+              Use the #1 title for the main landing page headline and use #2–#3 as alternate ad creatives.
+            </p>
+          </div>
+        `
+      },
+      {
+        id: "competitors",
+        title: "Using “10 Competitors” (Direct URLs)",
+        desc: "How to validate demand by reviewing smaller digital-product sellers in your niche.",
+        render: () => `
+          <div class="card">
+            <h3>What “competitors” means here</h3>
+            <p>
+              These are smaller or independent sellers (not giant household brands) offering digital planners, journals,
+              or personal development downloads. Each competitor row includes a clickable URL.
+            </p>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="card">
+            <h3>What to look for (10-minute competitor review)</h3>
+            <div class="step"><div class="num">1</div><div class="body"><strong>Offer angle</strong><span>What problem do they promise to solve? (habits, confidence, productivity, healing, etc.)</span></div></div>
+            <div class="step"><div class="num">2</div><div class="body"><strong>Format & bundle</strong><span>Planner only, planner + templates, or planner + mini-course?</span></div></div>
+            <div class="step"><div class="num">3</div><div class="body"><strong>Price positioning</strong><span>Are they in $9–$19, $29–$47, or $67+ bundle territory?</span></div></div>
+            <div class="step"><div class="num">4</div><div class="body"><strong>Proof</strong><span>Do they use testimonials, previews, or “what’s included” images?</span></div></div>
+            <div class="step"><div class="num">5</div><div class="body"><strong>Checkout friction</strong><span>How many clicks to buy? Fewer steps tends to increase conversions.</span></div></div>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="callout">
+            <strong>Do NOT copy — extract patterns</strong>
+            <p>
+              Use competitors to learn structure: pricing, layout, proof, benefits, and how they describe outcomes.
+              Then create your own voice and a cleaner offer.
+            </p>
+          </div>
+        `
+      },
+      {
+        id: "domains",
+        title: "Using “10 Domains/Brand Names”",
+        desc: "How to pick a brand name that’s easy to remember and works for ads.",
+        render: () => `
+          <div class="grid">
+            <div class="card">
+              <h3>What makes a good domain/brand name</h3>
+              <ul>
+                <li>Short (ideally 2–3 words)</li>
+                <li>Easy to pronounce and spell</li>
+                <li>Signals the transformation (“habits,” “clarity,” “discipline”)</li>
+                <li>Works as a social handle</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Ad-friendly naming</h3>
+              <ul>
+                <li>Names that imply an outcome often improve click-through rate.</li>
+                <li>Avoid hard-to-type spellings (especially on mobile).</li>
+                <li>Prefer names that look clean in a headline.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="card">
+            <h3>3-step naming workflow</h3>
+            <div class="step"><div class="num">1</div><div class="body"><strong>Choose 2 finalists</strong><span>Pick the two names that best match your product promise.</span></div></div>
+            <div class="step"><div class="num">2</div><div class="body"><strong>Check availability</strong><span>Confirm domain + social handle availability.</span></div></div>
+            <div class="step"><div class="num">3</div><div class="body"><strong>Commit for 30 days</strong><span>Run ads and publish blog posts under one name to build consistency.</span></div></div>
+          </div>
+        `
+      },
+      {
+        id: "blog",
+        title: "Using “10 Blog Ideas” (Rank + Search Estimates)",
+        desc: "How to pick initial posts that bring traffic and support your ads.",
+        render: () => `
+          <div class="card">
+            <h3>Why blog posts matter even with paid ads</h3>
+            <p>
+              Your blog strengthens ad performance by increasing trust, improving landing page quality,
+              and giving your audience more reasons to believe you can help them.
+            </p>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="grid">
+            <div class="card">
+              <h3>How ranking works</h3>
+              <ul>
+                <li>Ideas are ordered by estimated Google interest and intent.</li>
+                <li>Each idea is clickable to reveal an estimated monthly search range.</li>
+                <li>Top ideas usually match urgent, common problems (motivation, habits, clarity, confidence).</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Recommended publishing cadence</h3>
+              <ul>
+                <li>Week 1: Publish 2 posts (top 2 ranked ideas)</li>
+                <li>Weeks 2–4: Publish 1 post/week</li>
+                <li>Always include a CTA to your planner (preview + “Buy Now”)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="callout">
+            <strong>Conversion tip</strong>
+            <p>
+              Add a small “Planner Preview” section inside each blog post: show what pages are included and how it helps.
+            </p>
+          </div>
+        `
+      },
+      {
+        id: "checklist",
+        title: "Step-by-Step Checklist (Execution Plan)",
+        desc: "A practical, sequential build + launch checklist for website-first sales.",
+        render: () => `
+          <div class="card">
+            <h3>Checklist structure</h3>
+            <p>
+              This checklist is designed to move you from “idea” → “published planner” → “landing page” → “paid ads.”
+            </p>
+          </div>
+
+          <div class="hr"></div>
+
+          <table class="table" aria-label="Execution checklist">
+            <thead>
+              <tr>
+                <th style="width:22%">Phase</th>
+                <th style="width:52%">Actions</th>
+                <th style="width:26%">Done criteria</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1) Offer</strong></td>
+                <td>
+                  Pick your top title • define the promise • list what’s inside (pages, prompts, templates) • choose price.
+                </td>
+                <td>
+                  One-sentence promise + final title + price.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>2) Build</strong></td>
+                <td>
+                  Create planner layout • build printable pages • export as PDF • create a simple “how to use” page.
+                </td>
+                <td>
+                  Final file is downloadable and tested on mobile + desktop.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>3) Website</strong></td>
+                <td>
+                  Build landing page • add preview images • add checkout button • add FAQ and social proof placeholder.
+                </td>
+                <td>
+                  Landing page loads fast and has a clear CTA.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>4) Tracking</strong></td>
+                <td>
+                  Basic analytics hook • track visits, clicks, purchases • prepare an A/B headline variation.
+                </td>
+                <td>
+                  You can see traffic and conversions daily.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>5) Ads</strong></td>
+                <td>
+                  Make 2–3 creatives • run small test budget • optimize headline/offer • retarget warm visitors.
+                </td>
+                <td>
+                  First 100–300 clicks collected with learnings documented.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>6) Improve</strong></td>
+                <td>
+                  Add proof • strengthen benefits • reduce checkout friction • expand blog content.
+                </td>
+                <td>
+                  Conversion rate improves or CAC decreases.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="hr"></div>
+
+          <div class="callout">
+            <strong>Minimum viable launch</strong>
+            <p>
+              You can launch with: 1 great planner + 1 landing page + 2 ad creatives + 2 blog posts. Everything else improves after.
+            </p>
+          </div>
+        `
+      },
+      {
+        id: "resources",
+        title: "Resources: Build Instructions + AI Prompts",
+        desc: "Copy-ready prompts for Hostinger Horizons + Hostinger AI Website Builder (landing page).",
+        render: () => {
+          // Based on quiz: Digital Planner OR Digital Journal -> Hostinger Horizons prompt (~700 chars)
+          // Selling platform includes website/landing page -> also include Hostinger AI website builder prompt (~500 chars)
+          const horizonsPrompt =
+`Build a mobile-first personal development planner website for selling a downloadable digital planner. Pages: Home (hero + benefits + preview images + testimonials placeholder + FAQ), Product (what’s included + who it’s for + outcomes), Blog (list + single post template), Checkout/Buy (simple CTA button linking to payment/checkout), Thank You (download instructions + support). Features: revenue estimator widget (price + daily traffic + 2% default conversion), left-side tab navigation (titles, competitors, domains, blog ideas, checklist, resources), copy-to-clipboard for prompts. Style: minimal modern; dark green background, white text; clean typography; rounded cards; fast loading. Add basic analytics hook and event tracking for CTA clicks.`;
+          const hostingerLandingPrompt =
+`Create a high-converting landing page for a Personal Development Digital Planner (downloadable). Include: bold outcome-driven headline, 3 benefits, “What’s inside” bullets, preview image section, testimonial placeholders, FAQ, guarantee note, and a single primary CTA button (“Get the Planner”). Use minimal modern style with dark green + white, rounded sections, and mobile-first layout. Add basic analytics and track CTA clicks.`;
+          return `
+            <div class="card">
+              <h3>What’s included in Resources</h3>
+              <p>
+                Since your product is a <strong>Digital Planner</strong> sold on <strong>your own website</strong>, you get:
+                (1) a Hostinger Horizons site-build prompt and (2) a Hostinger AI Website Builder landing page prompt.
+              </p>
+            </div>
+
+            <div class="hr"></div>
+
+            <div class="grid">
+              <div class="card">
+                <h3>Build with Hostinger Horizons (Prompt ~700 chars)</h3>
+                <p>Copy this into Hostinger Horizons. Keep it as one paragraph.</p>
+                <div class="hr"></div>
+                <div class="codebox" id="boxHorizons" aria-label="Hostinger Horizons prompt">
+                  <pre>${escapeHTML(horizonsPrompt)}</pre>
+                </div>
+                <div class="copyrow">
+                  <span class="hint">Tip: After build, ask Horizons to “add preview images + testimonials + FAQ.”</span>
+                  <button class="btn" data-copy-target="#boxHorizons">Copy Prompt</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3>High-converting Landing Page (Hostinger AI Website Builder)</h3>
+                <p>
+                  Use this link to open the builder:
+                  <a href="https://bit.ly/3H4W2BF" target="_blank" rel="noopener">https://bit.ly/3H4W2BF</a>
+                </p>
+                <div class="hr"></div>
+                <p>Copy this prompt into Hostinger AI Website Builder (simple paragraph).</p>
+                <div class="hr"></div>
+                <div class="codebox" id="boxLanding" aria-label="Hostinger AI Website Builder prompt">
+                  <pre>${escapeHTML(hostingerLandingPrompt)}</pre>
+                </div>
+                <div class="copyrow">
+                  <span class="hint">Keep your CTA consistent across ads + landing page.</span>
+                  <button class="btn" data-copy-target="#boxLanding">Copy Prompt</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="hr"></div>
+
+            <div class="card">
+              <h3>Recommended files to prepare before you build</h3>
+              <ul>
+                <li>Planner PDF (final export)</li>
+                <li>5–8 preview images (screenshots of pages)</li>
+                <li>A short “How to use this planner” paragraph</li>
+                <li>3–5 short testimonial placeholders (you can replace later)</li>
+                <li>Pricing + guarantee statement (simple, honest)</li>
+              </ul>
+            </div>
+
+            <div class="hr"></div>
+
+            <div class="callout">
+              <strong>Support + trust-building</strong>
+              <p>
+                Add a simple support line (“Email us for help”) and a clear delivery process (download instructions).
+                This improves conversion for first-time buyers.
+              </p>
+            </div>
+          `;
+        }
+      },
+      {
+        id: "customize",
+        title: "Customization Guide (Colors, Text, and Layout)",
+        desc: "How to edit the HTML safely: colors, fonts, spacing, and branding.",
+        render: () => `
+          <div class="grid">
+            <div class="card">
+              <h3>Where to change colors</h3>
+              <p>
+                In your planner HTML file, look for <span class="kbd">:root</span> variables like:
+              </p>
+              <div class="codebox" aria-label="CSS variables">
+                <pre>:root{
+  --bg:#07160f;
+  --panel:#0b2318;
+  --text:#f5fff9;
+  --muted:#bfe7d2;
+  --accent:#18a05a;
+}</pre>
+              </div>
+            </div>
+            <div class="card">
+              <h3>What to change safely</h3>
+              <ul>
+                <li><strong>Headlines:</strong> Keep them outcome-driven and short.</li>
+                <li><strong>Tabs:</strong> Keep titles exact if your logic depends on them.</li>
+                <li><strong>Buttons:</strong> Keep one main CTA style; avoid multiple “primary” colors.</li>
+                <li><strong>Spacing:</strong> Use consistent padding; don’t overcrowd the screen.</li>
+              </ul>
+              <div class="hr"></div>
+              <p>
+                If you add new sections, also add a new navigation item so users can reach it.
+              </p>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="callout">
+            <strong>Mobile-first rule</strong>
+            <p>
+              Always test on a phone-sized window. If text feels tight, increase line-height or padding instead of shrinking font sizes.
+            </p>
+          </div>
+        `
+      },
+      {
+        id: "publishing",
+        title: "Publishing & Hosting (Website-First)",
+        desc: "How to deploy, test, and keep performance fast.",
+        render: () => `
+          <div class="card">
+            <h3>Deployment options</h3>
+            <p>
+              Because your planner is a self-contained HTML document, you can host it almost anywhere:
+              Hostinger, a static hosting folder, or any website builder that allows custom HTML.
+            </p>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="grid">
+            <div class="card">
+              <h3>Pre-launch test checklist</h3>
+              <ul>
+                <li>Open on mobile + desktop</li>
+                <li>Test all tabs open/close</li>
+                <li>Test all external links</li>
+                <li>Test all copy buttons</li>
+                <li>Confirm revenue estimator updates instantly</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Performance basics</h3>
+              <ul>
+                <li>Keep images compressed (web-friendly size)</li>
+                <li>Prefer simple sections over heavy animations</li>
+                <li>Limit font sizes to readable defaults</li>
+                <li>Don’t load external libraries unless necessary</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="callout">
+            <strong>Tracking</strong>
+            <p>
+              If you add analytics later, track: pageviews, CTA clicks, and purchase completions.
+              Use those to improve your conversion rate (the number that drives your revenue estimator).
+            </p>
+          </div>
+        `
+      },
+      {
+        id: "troubleshooting",
+        title: "Troubleshooting & FAQs",
+        desc: "Fix common issues: copy not working, links, scrolling, mobile layout.",
+        render: () => `
+          <div class="faq">
+            <details>
+              <summary>Copy button doesn’t work in my browser</summary>
+              <p>
+                Some browsers block clipboard without user interaction. Click the button directly (no keyboard automation),
+                and make sure the page is served over HTTPS (not a local file in strict environments).
+              </p>
+            </details>
+
+            <details>
+              <summary>Tabs won’t open/close</summary>
+              <p>
+                Confirm your HTML file includes the JavaScript that handles tab clicks. If you edited tab IDs, update the click handler mapping.
+              </p>
+            </details>
+
+            <details>
+              <summary>Scrolling feels stuck</summary>
+              <p>
+                The right panel uses internal scrolling so the header stays visible. On mobile, the layout stacks and the page scrolls normally.
+              </p>
+            </details>
+
+            <details>
+              <summary>Revenue estimator doesn’t update</summary>
+              <p>
+                Check that input fields have event listeners (input/change). Ensure numeric parsing is correct and values are not empty or negative.
+              </p>
+            </details>
+
+            <details>
+              <summary>External links don’t open</summary>
+              <p>
+                Links should include <span class="kbd">https://</span> and use <span class="kbd">target="_blank"</span>.
+                Some embedded website builders sanitize links—test in your final hosting environment.
+              </p>
+            </details>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="callout">
+            <strong>Fast fix tip</strong>
+            <p>
+              If something breaks after an edit, undo your last change and re-test. Make small edits and test frequently.
+            </p>
+          </div>
+        `
+      }
+    ];
+
+    const navlist = document.getElementById("navlist");
+    const content = document.getElementById("content");
+    const viewTitle = document.getElementById("viewTitle");
+    const viewSubtitle = document.getElementById("viewSubtitle");
+    const toast = document.getElementById("toast");
+    const search = document.getElementById("search");
+
+    let activeId = "welcome";
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(()=>toast.classList.remove("show"), 1900);
+    }
+
+    function renderNav(filter=""){
+      navlist.innerHTML = "";
+      const q = (filter||"").trim().toLowerCase();
+      SECTIONS
+        .filter(s => !q || (s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q)))
+        .forEach(section=>{
+          const btn = document.createElement("button");
+          btn.className = "navbtn" + (section.id===activeId ? " active" : "");
+          btn.type = "button";
+          btn.setAttribute("data-id", section.id);
+          btn.innerHTML = `
+            <span class="dot" aria-hidden="true"></span>
+            <span class="t">
+              <strong>${escapeHTML(section.title)}</strong>
+              <span>${escapeHTML(section.desc)}</span>
+            </span>
+          `;
+          btn.addEventListener("click", ()=>{
+            setActive(section.id);
+          });
+          navlist.appendChild(btn);
+        });
+
+      if(navlist.children.length === 0){
+        const empty = document.createElement("div");
+        empty.className = "card";
+        empty.innerHTML = `<h3>No matches</h3><p>Try a different keyword (e.g., “revenue”, “tabs”, “prompts”).</p>`;
+        navlist.appendChild(empty);
+      }
+    }
+
+    function setActive(id){
+      const section = SECTIONS.find(s=>s.id===id);
+      if(!section) return;
+      activeId = id;
+
+      // update header
+      viewTitle.textContent = section.title;
+      viewSubtitle.textContent = section.desc;
+
+      // render content
+      content.innerHTML = section.render();
+
+      // re-render nav highlighting
+      renderNav(search.value);
+
+      // wire copy buttons inside content
+      wireCopyButtons();
+      // scroll to top of content pane
+      content.scrollTop = 0;
+    }
+
+    function wireCopyButtons(){
+      // data-copy = raw string copy
+      document.querySelectorAll("[data-copy]").forEach(btn=>{
+        btn.addEventListener("click", async ()=>{
+          const text = btn.getAttribute("data-copy") || "";
+          await copyText(text);
+        });
+      });
+
+      // data-copy-target = selector pointing to codebox/pre
+      document.querySelectorAll("[data-copy-target]").forEach(btn=>{
+        btn.addEventListener("click", async ()=>{
+          const sel = btn.getAttribute("data-copy-target");
+          const box = document.querySelector(sel);
+          if(!box){ showToast("Nothing to copy."); return; }
+          const pre = box.querySelector("pre");
+          const text = pre ? pre.textContent : box.textContent;
+          await copyText(text.trim());
+        });
+      });
+    }
+
+    async function copyText(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        showToast("Copied to clipboard.");
+      }catch(e){
+        // fallback
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try{
+          document.execCommand("copy");
+          showToast("Copied to clipboard.");
+        }catch(err){
+          showToast("Copy blocked by browser settings.");
+        }
+        document.body.removeChild(ta);
+      }
+    }
+
+    function escapeHTML(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    // Top actions
+    document.getElementById("btnPrint").addEventListener("click", ()=>window.print());
+
+    document.getElementById("btnCopyAll").addEventListener("click", async ()=>{
+      // Copy visible content only (manual sections text)
+      const allText = [
+        "Personal Development Planner — Companion User Guide",
+        "",
+        ...SECTIONS.map(s => `# ${s.title}\n${s.desc}\n`)
+      ].join("\n");
+      await copyText(allText.trim());
+    });
+
+    // Keyboard shortcut: "/" focuses search
+    window.addEventListener("keydown", (e)=>{
+      if(e.key === "/" && document.activeElement !== search){
+        e.preventDefault();
+        search.focus();
+      }
+    });
+
+    // Search nav
+    search.addEventListener("input", ()=>renderNav(search.value));
+
+    // initial render
+    renderNav("");
+    setActive(activeId);
+  </script>
+</body>
+</html>
